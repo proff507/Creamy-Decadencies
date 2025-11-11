@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creamy Decadencies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- GLOBAL ---------- */
+:root{--pink:#ff66a3;--hot:#ff3399;--bg:#fffafc;--muted:#666}
+*{box-sizing:border-box}
+body,html{margin:0;padding:0;font-family:"Poppins",sans-serif;background:var(--bg);color:#222;scroll-behavior:smooth}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%;border-radius:14px}
+section{padding:60px 20px;text-align:center;position:relative}
+h1,h2,h3{margin:0 0 12px 0}
+p{margin:0 0 12px 0;color:var(--muted)}
+
+/* ---------- HEADER ---------- */
+header{
+  position:sticky;top:0;z-index:1200;
+  display:flex;align-items:center;justify-content:space-between;padding:14px 18px;
+  background:var(--hot);color:#fff;box-shadow:0 3px 10px rgba(0,0,0,0.12);
+}
+.logo img{height:48px;border-radius:10px}
+nav{display:flex;gap:18px;align-items:center}
+nav a{color:#fff;font-weight:600;transition:transform .18s, color .18s}
+nav a:hover{transform:translateY(-2px);color:#ffe6f0}
+#menu-toggle{display:none;font-size:26px;cursor:pointer}
+@media(max-width:768px){
+  #menu-toggle{display:block}
+  nav{position:absolute;left:0;right:0;top:62px;display:none;flex-direction:column;background:var(--hot);padding:10px 0}
+  nav a{padding:8px 0}
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  background:linear-gradient(135deg,#ff66cc,#ffcc33);
+  color:white;padding:110px 20px 90px;overflow:hidden;
+}
+.hero .bg-veil{
+  position:absolute;inset:0;background-image:url('https://images.pexels.com/photos/3026806/pexels-photo-3026806.jpeg');background-size:cover;background-position:center;opacity:.18;z-index:0;
+}
+.hero .content{position:relative;z-index:1;max-width:980px;margin:0 auto}
+.hero .cta{display:inline-block;background:#fff;color:var(--hot);padding:12px 28px;border-radius:30px;font-weight:700;box-shadow:0 6px 22px rgba(255,51,153,0.18)}
+
+/* ---------- MENU CARDS ---------- */
+.menu-grid{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin-top:28px}
+.video-card{width:280px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 8px 20px rgba(0,0,0,0.08);transition:transform .28s, box-shadow .28s}
+.video-card:hover{transform:translateY(-8px);box-shadow:0 12px 30px rgba(0,0,0,0.12)}
+.video-card h3{margin:12px 0 6px 0}
+.price{font-weight:800;color:var(--hot);margin-top:8px}
+
+/* ---------- GALLERY ---------- */
+.gallery-grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:20px}
+.gallery-grid img{width:240px;height:240px;object-fit:cover;border-radius:14px;box-shadow:0 6px 18px rgba(235, 4, 139, 0.08)}
+
+/* ---------- ANIMATED GLASS ORDER ---------- */
+.glass-container{position:relative;padding:90px 20px 70px;overflow:visible}
+.glass-bg{position:absolute;inset:0;background:linear-gradient(270deg,#ad6359,#ffd1f2,#fff0f6,#ce2bdd);background-size:600% 600%;animation:gradientMove 6s ease infinite;filter:blur(6px);opacity:0.95;z-index:0}
+@keyframes gradientMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.sparkle-canvas{position:absolute;inset:0;pointer-events:none;z-index:2}
+.glass{
+  position:relative;z-index:3;margin:0 auto;max-width:720px;padding:36px;border-radius:20px;
+  background:rgba(255,255,255,0.25);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.45);
+  box-shadow:0 12px 40px rgba(255,51,153,0.14);transition:transform .22s, box-shadow .22s;
+}
+.glass:hover{transform:translateY(-6px);box-shadow:0 18px 48px rgba(255,51,153,0.18)}
+.glass form{display:flex;flex-direction:column;gap:12px}
+.glass input,.glass select,.glass textarea{
+  padding:12px;border-radius:10px;border:none;background:rgba(255,255,255,0.9);outline:none;font-size:15px;font-weight:500
+}
+.glass textarea{min-height:100px;resize:vertical}
+.glass .row{display:flex;gap:10px}
+@media(max-width:560px){.glass .row{flex-direction:column}}
+.glass .total{font-weight:800;font-size:18px;color:var(--hot);margin-top:6px}
+.glass button{margin-top:6px;border:none;padding:12px 16px;border-radius:10px;background:linear-gradient(135deg,#ff66a3,#ff3399);color:#fff;font-weight:700;cursor:pointer}
+
+/* ---------- TESTIMONIALS ---------- */
+.testimonials-wrap{padding:48px 20px;background:#f7f0ff}
+.testimonial-slider{position:relative;max-width:980px;margin:18px auto 0;overflow:hidden;border-radius:16px}
+.testimonial-track{display:flex;transition:transform 700ms cubic-bezier(.2,.9,.3,1);will-change:transform;}
+.testimonial-card{min-width:100%;padding:28px 30px;box-sizing:border-box;display:flex;gap:18px;align-items:center;justify-content:center;background:linear-gradient(180deg,#fff,#fffafc);}
+.testimonial-figure{flex:0 0 84px}
+.testimonial-figure img{width:72px;height:72px;border-radius:50%;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+.testimonial-body{max-width:760px;text-align:left}
+.testimonial-quote{font-size:18px;color:#333;font-style:italic;margin-bottom:10px}
+.testimonial-author{font-weight:700;color:var(--hot)}
+.testimonial-controls{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:center;gap:8px;pointer-events:none}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,0.12);pointer-events:auto}
+.dot.active{background:var(--hot)}
+
+/* ---------- BOOK CHEF ---------- */
+.book{padding:48px 20px;background:linear-gradient(180deg,#fff0fa,#fff) }
+
+/* ---------- LOCATION ---------- */
+.map-wrap{padding:40px 0}
+
+/* ---------- FOOTER ---------- */
+footer{background:#333;color:#fff;padding:24px 20px;text-align:center;font-size:14px}
+footer .footer-content{display:flex;flex-direction:column;align-items:center;gap:12px}
+footer .social-icons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+footer .social-icons a{display:inline-block;color:#fff;transition:transform 0.2s,color 0.2s;}
+footer .social-icons a:hover{transform:translateY(-3px);color:var(--pink);}
+footer p{margin:0}
+
+/* ---------- SMALL SCREEN TWEAKS ---------- */
+@media(max-width:900px){.testimonial-body{font-size:15px}.hero h1{font-size:36px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <a href="#home"><img src="im/322d1b310174874c0af40197d4ae129b~tplv-tiktokx-cropcenter_1080_1080.jpeg" alt="Sweet Spark Bakery"></a>
+  </div>
+  <div id="menu-toggle" onclick="toggleMenu()">☰</div>
+  <nav id="nav-menu">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#menu" onclick="closeMenu()">Menu</a>
+    <a href="#gallery" onclick="closeMenu()">Gallery</a>
+    <a href="#order" onclick="closeMenu()">Order</a>
+    <a href="#testimonials" onclick="closeMenu()">Testimonials</a>
+    <a href="#book-chef" onclick="closeMenu()">Book Chef</a>
+    <a href="#location" onclick="closeMenu()">Location</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="bg-veil"></div>
+  <div class="content">
+    <h1>Welcome to Creamy Decadencies</h1>
+    <p>One Bite, Lasts Forever.</p>
+    <a class="cta" href="#order">Place Your Order</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" data-animate>
+  <h2 style="color:var(--pink)">About Us</h2>
+  <p>Founded in 2017 in Richmond, <strong>Creamy Decadencies </strong>Catering is dedicated to providing exceptional culinary experiences with elegance and care. We offer gourmet catering services and specialize in custom cakes crafted to perfection for weddings, celebrations, and corporate events. Our passion for quality, presentation, and personalized service has made us a trusted choice for clients across the region.</p>
+</section>
+
+<!-- MENU -->
+<section id="menu" data-animate>
+  <h2 style="color:var(--pink)">Our Creamy Treats</h2>
+  <div class="menu-grid">
+    <div class="video-card">
+      <video src="video/Download (1).mp4" autoplay muted loop playsinline></video>
+      <h3>Signature Cake</h3>
+      <p>Custom-designed centrepiece cakes for birthdays, weddings and more.</p>
+      <div class="price">R850 each</div>
+    </div>
+    <div class="video-card">
+      <video src="video/Download (2).mp4" autoplay muted loop playsinline></video>
+      <h3>Birthday Cakes</h3>
+      <p>Bright, colourful cupcakes with flavours to match your theme.</p>
+      <div class="price">R60 each</div>
+    </div>
+    <div class="video-card">
+      <video src="video/Download.mp4" autoplay muted loop playsinline></video>
+      <h3>Cookies & Pastries</h3>
+      <p>Artisan cookies and pastries baked fresh daily.</p>
+      <div class="price">R180 per box</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" data-animate style="background:#fff0f5">
+  <h2 style="color:var(--pink)">Gallery</h2>
+  <div class="gallery-grid">
+    <img src="https://images.pexels.com/photos/140831/pexels-photo-140831.jpeg" alt="Cake display">
+    <img src="https://images.pexels.com/photos/9142408/pexels-photo-9142408.jpeg" alt="Cupcakes">
+    <img src="https://images.pexels.com/photos/4109999/pexels-photo-4109999.jpeg" alt="Macarons">
+    <img src="https://images.pexels.com/photos/205961/pexels-photo-205961.jpeg" alt="Dessert table">
+  </div>
+</section>
+
+<!-- ORDER (glass + sparkles) -->
+<section id="order" class="glass-container">
+  <div class="glass-bg"></div>
+  <canvas class="sparkle-canvas" id="sparkles" width="1200" height="600"></canvas>
+
+  <h2 style="color:var(--pink);position:relative;z-index:3">Order Your Sweet Treats</h2>
+
+  <div class="glass" id="order-form-wrap">
+    <form id="order-form">
+      <input id="name" name="name" type="text" placeholder="Your Name" required>
+      <input id="contact" name="contact" type="text" placeholder="Contact info (phone or email)" required>
+      <div class="row">
+        <select id="itemType" name="itemType" required>
+          <option value="" disabled selected>Select a treat</option>
+          <option value="cake">Cake - R850 each</option>
+          <option value="cupcake">Cupcake - R60 each</option>
+          <option value="cookies">Cookies - R180 per box</option>
+        </select>
+        <input id="qty" name="qty" type="number" min="1" placeholder="Quantity" required>
+      </div>
+      <textarea id="special" name="special" placeholder="Special requests (flavours, colours, message...)"></textarea>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div class="total">Total: <span id="total">R0.00</span></div>
+        <button type="submit">Place Order</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="testimonials-wrap">
+  <h2 style="color:var(--pink)">What Our Customers Say</h2>
+  <div class="testimonial-slider" id="testimonial-slider">
+    <div class="testimonial-track" id="testimonial-track">
+      <div class="testimonial-card">
+        <div class="testimonial-figure"><img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg" alt="Lerato M"></div>
+        <div class="testimonial-body">
+          <div class="testimonial-quote">“Their cupcakes are pure magic! The colours, the taste—everything felt made with love.”</div>
+          <div class="testimonial-author">— Lerato M.</div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-figure"><img src="im/mfundo.png" alt="Zanele P"></div>
+        <div class="testimonial-body">
+          <div class="testimonial-quote">“wonderful service!”</div>
+          <div class="testimonial-author">— Mfundo Luthuli.</div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-figure"><img src="im/mthu.jpg" alt="Nomsa K"></div>
+        <div class="testimonial-body">
+          <div class="testimonial-quote">“Delicious and beautifully decorated — !”</div>
+          <div class="testimonial-author">— Mthulisi Mbhele.</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-controls" id="testimonial-dots"></div>
+  </div>
+</section>
+
+<!-- BOOK A CHEF SECTION -->
+<section id="book-chef" style="position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:60px 20px;background:url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;overflow:hidden;">
+  <canvas id="chef-sparkles" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;"></canvas>
+  
+  <form id="chef-form" style="max-width:550px;width:100%;background:rgba(255,255,255,0.15);padding:35px;border-radius:20px;backdrop-filter:blur(15px);box-shadow:0 0 30px rgba(255,105,180,0.4);color:#fff;z-index:2;">
+    <h2 style="text-align:center;font-size:30px;margin-bottom:24px;">👨‍🍳 Book a Private Chef</h2>
+
+    <label for="chef-name" style="display:block;margin:8px 0 4px;"> </label>
+    <input id="chef-name" type="text" placeholder="Enter your name" required style="width:100%;padding:12px;border:none;border-radius:10px;background:rgba(255,255,255,0.2);color:#fff;outline:none;">
+
+    <label for="chef-contact" style="display:block;margin:12px 0 4px;"></label>
+    <input id="chef-contact" type="text" placeholder="Your contact info" required style="width:100%;padding:12px;border:none;border-radius:10px;background:rgba(255,255,255,0.2);color:#fff;outline:none;">
+
+    <label for="chef-event" style="display:block;margin:12px 0 4px;"></label>
+    <select id="chef-event" required style="width:100%;padding:12px;border:none;border-radius:10px;background:rgba(255,255,255,0.2);color:#fff;outline:none;">
+      <option value="">Select an event</option>
+      <option>Birthday Party</option>
+      <option>Wedding</option>
+      <option>Corporate Event</option>
+      <option>Private Dinner</option>
+      <option>Other</option>
+    </select>
+
+    <label for="chef-guests" style="display:block;margin:12px 0 4px;"></label>
+    <input id="chef-guests" type="number" min="1" placeholder="nunber of guests" required style="width:100%;padding:12px;border:none;border-radius:10px;background:rgba(255,255,255,0.2);color:#fff;outline:none;">
+
+    <label for="chef-desc" style="display:block;margin:12px 0 4px;"></label>
+    <textarea id="chef-desc" rows="4" placeholder="Tell us more about your event..." required style="width:100%;padding:12px;border:none;border-radius:10px;background:rgba(255,255,255,0.2);color:#fff;outline:none;resize:none;"></textarea>
+
+    <div style="text-align:center;margin-top:24px;">
+      <button type="button" id="pay-btn" style="padding:14px 28px;font-size:17px;color:#fff;background:linear-gradient(135deg,#ff69b4,#ff85c1);border:none;border-radius:30px;cursor:pointer;transition:transform 0.3s,box-shadow 0.3s;">
+        💳 Pay to Confirm Your Booking
+      </button>
+    </div>
+  </form>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="map-wrap" data-animate>
+  <h2 style="color:#3399ff">Visit Us</h2>
+  <p style="max-width:760px;margin:6px auto 18px">
+    Richmond, Esimozomeni,  — order and  pickup or book ahead for special orders.
+  </p>
+  <iframe 
+    title="Sweet Spark Bakery location in Richmond" 
+    src="https://www.google.com/maps?q=Richmond,+South+Africa+3780&output=embed" 
+    width="100%" 
+    height="450" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade"
+  ></iframe>
+</section>
+
+<!-- PAYMENT MODAL -->
+<div id="payment-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);backdrop-filter:blur(5px);justify-content:center;align-items:center;z-index:9999;">
+  <div style="background:#fff;border-radius:15px;padding:30px;max-width:400px;width:90%;text-align:center;animation:fadeIn 0.3s ease;">
+    <h3 style="color:#ff69b4;">Secure Payment</h3>
+    <p style="margin:10px 0 20px;">Proceed to pay R1000 booking fee to confirm your chef.</p>
+    <button id="confirm-payment" style="background:linear-gradient(135deg,#ff69b4,#ff85c1);color:#fff;border:none;padding:12px 24px;border-radius:25px;cursor:pointer;">Pay Now</button>
+    <button id="cancel-payment" style="margin-left:10px;background:#ccc;color:#333;border:none;padding:12px 24px;border-radius:25px;cursor:pointer;">Cancel</button>
+  </div>
+</div>
+
+<style>
+@keyframes fadeIn {
+  from {opacity:0;transform:scale(0.95);}
+  to {opacity:1;transform:scale(1);}
+}
+</style>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <p>© 2017 Creamy Decadencies | one Bite Lasts Forever</p>
+    <div class="social-icons">
+      <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879v-6.988h-2.54v-2.891h2.54v-2.205c0-2.507 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.465h-1.26c-1.242 0-1.63.771-1.63 1.562v1.873h2.773l-.443 2.891h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+      <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm10 1.5c1.933 0 3.5 1.567 3.5 3.5v10c0 1.933-1.567 3.5-3.5 3.5H7c-1.933 0-3.5-1.567-3.5-3.5V7c0-1.933 1.567-3.5 3.5-3.5h10zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 1.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm5.75-.25a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg></a>
+      <a href="https://www.twitter.com" target="_blank" aria-label="Twitter"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 0 0 1.88-2.37 8.59 8.59 0 0 1-2.73 1.05 4.28 4.28 0 0 0-7.29 3.9A12.14 12.14 0 0 1 3.16 4.8a4.28 4.28 0 0 0 1.32 5.71 4.27 4.27 0 0 1-1.94-.54v.05a4.28 4.28 0 0 0 3.43 4.2 4.28 4.28 0 0 1-1.93.07 4.28 4.28 0 0 0 3.99 2.97A8.57 8.57 0 0 1 2 19.54 12.1 12.1 0 0 0 8.29 21c7.55 0 11.68-6.26 11.68-11.68 0-.18-.01-.36-.02-.54A8.34 8.34 0 0 0 22.46 6z"/></svg></a>
+      <a href="https://wa.me/" target="_blank" aria-label="WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.943 11.943 0 0 0 12 0C5.373 0 0 5.373 0 12c0 2.116.554 4.104 1.516 5.875L0 24l6.406-1.496A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12 0-3.21-1.258-6.22-3.48-8.52zm-8.52 17.1c-1.982 0-3.946-.528-5.646-1.524l-.403-.239-3.805.888.892-3.712-.26-.412A9.959 9.959 0 0 1 2 12c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10zm5.16-7.8c-.283-.142-1.672-.825-1.932-.918-.26-.094-.448-.142-.636.142-.189.283-.727.918-.892 1.108-.164.189-.328.213-.611.071-.283-.142-1.192-.438-2.272-1.392-.84-.746-1.404-1.664-1.57-1.947-.164-.283-.018-.437.124-.579.128-.128.283-.328.426-.492.142-.164.189-.283.283-.472.094-.189.047-.355-.023-.496-.071-.142-.636-1.534-.872-2.097-.23-.55-.464-.476-.636-.484-.164-.008-.354-.01-.542-.01-.189 0-.496.071-.756.355-.26.283-.992.968-.992 2.357s1.016 2.733 1.158 2.922c.142.189 2.0 3.06 4.858 4.28.68.293 1.21.468 1.623.599.682.218 1.3.187 1.788.113.546-.082 1.672-.682 1.908-1.342.236-.66.236-1.227.164-1.342-.071-.116-.26-.189-.542-.33z"/></svg></a>
+      <a href="https://www.linkedin.com" target="_blank" aria-label="LinkedIn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C3.34 3.5 2 4.84 2 6.48c0 1.64 1.34 2.98 2.98 2.98s2.98-1.34 2.98-2.98C7.96 4.84 6.62 3.5 4.98 3.5zM2.4 21h5.16v-9.12H2.4V21zM9.6 11.88V21h5.16v-4.92c0-2.56 3.36-2.76 3.36 0V21H24v-5.52c0-6.48-7.44-6.24-8.64-3.06v-1.38H9.6z"/></svg></a>
+      <a href="https://www.tiktok.com" target="_blank" aria-label="TikTok"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0h3.2v7.5c-.833-.417-1.667-.625-2.8-.625-3.667 0-6.667 3-6.667 6.667S9.333 20.208 13 20.208c3.5 0 6.333-2.833 6.333-6.333V8.5h3.167V3h-3.167v.125c-1.208-1-2.667-1.625-4.333-1.625C10.2 1.5 6 5.7 6 11.167S10.2 20.833 15 20.833c5 0 7.667-4.333 7.667-9.167V7.5h-3.333v.042c-.833-.583-1.833-.875-3-.875C13.667 6.667 12 8.208 12 10.208V0z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---------- MENU TOGGLE ----------
+function toggleMenu(){
+  const nav=document.getElementById('nav-menu');
+  nav.style.display=(nav.style.display==='flex')?'none':'flex';
+}
+function closeMenu(){document.getElementById('nav-menu').style.display='none'}
+
+// ---------- ORDER TOTAL ----------
+const orderForm=document.getElementById('order-form');
+const totalSpan=document.getElementById('total');
+const prices={cake:850,cupcake:60,cookies:180};
+function updateTotal(){
+  const item=orderForm.itemType.value;
+  const qty=parseInt(orderForm.qty.value)||0;
+  totalSpan.textContent='R'+((prices[item]||0)*qty).toFixed(2);
+}
+orderForm.addEventListener('input',updateTotal);
+orderForm.addEventListener('submit',e=>{e.preventDefault();alert('Order placed!');orderForm.reset();totalSpan.textContent='R0.00';});
+
+// ---------- SPARKLES ----------
+const canvas=document.getElementById('sparkles');
+const ctx=canvas.getContext('2d');
+let sparks=[];
+function random(min,max){return Math.random()*(max-min)+min;}
+for(let i=0;i<80;i++){sparks.push({x:random(0,canvas.width),y:random(0,canvas.height),r:random(1,3),dx:random(-0.3,0.3),dy:random(0.3,1),a:random(0.5,1)})}
+function drawSparks(){ctx.clearRect(0,0,canvas.width,canvas.height);sparks.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,2*Math.PI);ctx.fillStyle='rgba(255,255,255,'+s.a+')';ctx.fill();s.x+=s.dx;s.y+=s.dy;if(s.y>canvas.height){s.y=0;s.x=random(0,canvas.width)}});requestAnimationFrame(drawSparks);}
+drawSparks();
+
+// ---------- TESTIMONIALS SLIDER ----------
+const track=document.getElementById('testimonial-track');
+const dotsWrap=document.getElementById('testimonial-dots');
+const cards=document.querySelectorAll('.testimonial-card');
+let activeIndex=0;
+cards.forEach((c,i)=>{const dot=document.createElement('div');dot.className='dot'+(i===0?' active':'');dot.addEventListener('click',()=>{activeIndex=i;updateSlider();});dotsWrap.appendChild(dot);});
+function updateSlider(){track.style.transform='translateX('+(-activeIndex*100)+'%)';dotsWrap.querySelectorAll('.dot').forEach((d,i)=>{d.classList.toggle('active',i===activeIndex);});}
+setInterval(()=>{activeIndex=(activeIndex+1)%cards.length;updateSlider();},4500);
+
+// ---------- CHEF SECTION SPARKLES ----------
+const chefCanvas = document.getElementById('chef-sparkles');
+const chefCtx = chefCanvas.getContext('2d');
+let chefSparks = [];
+
+function resizeChefCanvas() {
+  chefCanvas.width = chefCanvas.offsetWidth;
+  chefCanvas.height = chefCanvas.offsetHeight;
+}
+resizeChefCanvas();
+window.addEventListener('resize', resizeChefCanvas);
+
+function random(min,max){return Math.random()*(max-min)+min;}
+for(let i=0;i<60;i++){
+  chefSparks.push({x:random(0,chefCanvas.width),y:random(0,chefCanvas.height),r:random(1,3),dx:random(-0.3,0.3),dy:random(0.3,0.8),a:random(0.5,1)});
+}
+
+function drawChefSparks(){
+  chefCtx.clearRect(0,0,chefCanvas.width,chefCanvas.height);
+  chefSparks.forEach(s=>{
+    chefCtx.beginPath();
+    chefCtx.arc(s.x,s.y,s.r,0,2*Math.PI);
+    chefCtx.fillStyle='rgba(255,255,255,'+s.a+')';
+    chefCtx.fill();
+    s.x+=s.dx; s.y+=s.dy;
+    if(s.y>chefCanvas.height){s.y=0;s.x=random(0,chefCanvas.width);}
+  });
+  requestAnimationFrame(drawChefSparks);
+}
+drawChefSparks();
+
+// ---------- PAYMENT MODAL ----------
+const payBtn = document.getElementById('pay-btn');
+const paymentModal = document.getElementById('payment-modal');
+const confirmPay = document.getElementById('confirm-payment');
+const cancelPay = document.getElementById('cancel-payment');
+
+payBtn.addEventListener('click', ()=>{
+  paymentModal.style.display='flex';
+});
+
+cancelPay.addEventListener('click', ()=>{
+  paymentModal.style.display='none';
+});
+
+confirmPay.addEventListener('click', ()=>{
+  paymentModal.style.display='none';
+  alert('Payment Successful! Your booking is confirmed 🎉');
+});
+</script>
+
+
+</body>
+</html>
